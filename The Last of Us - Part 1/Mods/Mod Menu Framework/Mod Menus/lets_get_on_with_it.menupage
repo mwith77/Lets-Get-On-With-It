@@ -1,0 +1,149 @@
+DefineMenuPage: [LET'S GET ON WITH IT]
+ConfigurationFile: [Let's Get On With It\lets_get_on_with_it.ini]
+Formula: []
+Content:	{
+				{	ItemType: [Control]
+					ControlTitle: [Enable Let's Get On With It]
+					Section: [settings]
+					SettingName: [enableLetsGetOnWithIt]
+					ControlType: [Toggle]
+					ToggleDisabledValue: ["OFF" = 0]
+					ToggleEnabledValue: ["ON" = 1]
+					DefaultValue: [1]
+					MarkAsModified: [True]
+					ControlDependency: []
+					ControlDescription:	[
+											Enable or disable the ability to skip additional scenes and cinematics.
+										]
+				}
+				{	ItemType: [Control]
+					ControlTitle: [Skip Button]
+					Section: [settings]
+					SettingName: [skipButton]
+					ControllerSettingName: [skipControllerButton]
+					ControlType: [Keybind]
+					DefaultValue: [0x78]
+					KeybindAllowMenuKeys: [True]
+					KeybindAllowGameplayKeys: [False]
+					KeybindRequired: [Key]
+					MarkAsModified: [True]
+					ControlDependency: [enableLetsGetOnWithIt = 1]
+					ControlDependencyDescription:	[
+														To modify this setting, set <b>Enable Let's Get On With It</b> to <b>ON</b>.
+													]
+					ControlDescription:	[
+											Set the key, and optionally a controller button, used to trigger a skip.
+										]
+				}
+				{	ItemType: [Control]
+					ControlTitle: [Show Skip Prompt]
+					Section: [settings]
+					SettingName: [showSkipPrompt]
+					ControlType: [Toggle]
+					ToggleDisabledValue: ["OFF" = 0]
+					ToggleEnabledValue: ["ON" = 1]
+					DefaultValue: [1]
+					MarkAsModified: [True]
+					ControlDependency: [enableLetsGetOnWithIt = 1]
+					ControlDependencyDescription:	[
+														To modify this setting, set <b>Enable Let's Get On With It</b> to <b>ON</b>.
+													]
+					ControlDescription:	[
+											Enable or disable the on screen skip prompt. Setting this to <b>OFF</b> does not disable the button, only the prompt.
+										]
+				}
+				{	ItemType: [Control]
+					ControlTitle: [Skip Prompt Corner]
+					Section: [settings]
+					SettingName: [skipPromptCorner]
+					ControlType: [Selector]
+					SelectorValues: ["Top Left" = 1, "Top Right" = 2, "Bottom Left" = 3, "Bottom Right" = 4]
+					DefaultValue: [3]
+					MarkAsModified: [True]
+					ControlDependency: [enableLetsGetOnWithIt = 1 AND showSkipPrompt = 1]
+					ControlDependencyDescription:	[
+														To modify this setting, set <b>Enable Let's Get On With It</b> and <b>Show Skip Prompt</b> to <b>ON</b>.
+													]
+					ControlDescription:	[
+											Choose which corner of the screen the skip prompt appears in.
+										]
+				}
+				{	ItemType: [Control]
+					ControlTitle: [Skip Prompt Preset]
+					Section: [settings]
+					SettingName: [skipPromptPreset]
+					ControlType: [Preset]
+					PresetID: [letsgetonwithitskipprompt]
+					PresetNames: ["Subtle", "Default", "Prominent"]
+					DefaultValue: [2]
+					MarkAsModified: [True]
+					ControlDependency: [enableLetsGetOnWithIt = 1 AND showSkipPrompt = 1]
+					ControlDependencyDescription:	[
+														To modify this setting, set <b>Enable Let's Get On With It</b> and <b>Show Skip Prompt</b> to <b>ON</b>.
+													]
+					ControlDescription:	[
+											Choose a look for the skip prompt.
+										]
+				}
+				{	ItemType: [Control]
+					ControlTitle: [Skip Prompt Size]
+					Section: [settings]
+					SettingName: [skipPromptSize]
+					ControlType: [Slider]
+					SliderMinValue: [50]
+					SliderMaxValue: [200]
+					SliderStepSize: [10]
+					DefaultValue: [100]
+					PresetControlID: [letsgetonwithitskipprompt]
+					PresetValue: [(1, 70), (2, 100), (3, 130)]
+					MarkAsModified: [True]
+					ControlDependency: [enableLetsGetOnWithIt = 1 AND showSkipPrompt = 1]
+					ControlDependencyDescription:	[
+														To modify this setting, set <b>Enable Let's Get On With It</b> and <b>Show Skip Prompt</b> to <b>ON</b>.
+													]
+					ControlDescription:	[
+											Set the size of the skip prompt, as a percentage of its normal size.
+										]
+				}
+				{	ItemType: [Control]
+					ControlTitle: [Skip Prompt Opacity]
+					Section: [settings]
+					SettingName: [skipPromptOpacity]
+					ControlType: [Slider]
+					SliderMinValue: [10]
+					SliderMaxValue: [100]
+					SliderStepSize: [5]
+					DefaultValue: [60]
+					PresetControlID: [letsgetonwithitskipprompt]
+					PresetValue: [(1, 20), (2, 60), (3, 100)]
+					MarkAsModified: [True]
+					ControlDependency: [enableLetsGetOnWithIt = 1 AND showSkipPrompt = 1]
+					ControlDependencyDescription:	[
+														To modify this setting, set <b>Enable Let's Get On With It</b> and <b>Show Skip Prompt</b> to <b>ON</b>.
+													]
+					ControlDescription:	[
+											Set how opaque the skip prompt is, as a percentage. Lower values make it less prominent.
+										]
+				}
+				{	ItemType: [Control]
+					ControlTitle: [Skip Prompt Duration]
+					Section: [settings]
+					SettingName: [skipPromptDuration]
+					ControlType: [Slider]
+					SliderMinValue: [0]
+					SliderMaxValue: [31]
+					SliderStepSize: [1]
+					SliderValueText: [IF(VALUE > 30, "Persistent", VALUE)]
+					DefaultValue: [10]
+					PresetControlID: [letsgetonwithitskipprompt]
+					PresetValue: [(1, 5), (2, 10), (3, 31)]
+					MarkAsModified: [True]
+					ControlDependency: [enableLetsGetOnWithIt = 1 AND showSkipPrompt = 1]
+					ControlDependencyDescription:	[
+														To modify this setting, set <b>Enable Let's Get On With It</b> and <b>Show Skip Prompt</b> to <b>ON</b>.
+													]
+					ControlDescription:	[
+											Set how many seconds the skip prompt stays on screen after it fades in. The skip button still works after the prompt has faded. At <b>0</b> the prompt is never shown; at <b>Persistent</b> it stays on screen for the whole scene.
+										]
+				}
+			}
